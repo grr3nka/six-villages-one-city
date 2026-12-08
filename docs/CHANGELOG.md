@@ -2,6 +2,13 @@
 
 Every fix below came from a real answer in `logs/truth_check.csv` (model gemma3:12b on the team's MacBook). Newest first.
 
+## 8 Dec: all six villages, history timelines and CBS figures by code (Mai)
+
+1. **Three new villages (`centrum`, `stratum`, `tongelre`):** 68 facts drafted from open sources (municipality, CBS, heritage and war sources, the official market rules), each with a source link. Following concept v0.2, every voice belongs to a place: Centrum is the Markt, Stratum the Sint-Joriskerk, Tongelre the Wasven farm. The reason for each choice is in the top comment of its `persona.md`. Not checked by a second person yet, and they have no live city pulse yet (the playground names per stadsdeel still have to be looked up).
+2. **CBS figures by code (`tools/cbs_village_figures.py`):** downloads CBS table 85618NED and computes the same figures for all six villages; it reproduces the existing Gestel, Strijp and Woensel numbers. One difference found: W16 says 55% rented, the weighted figure is 53.9%.
+3. **History timelines (`villages/<v>/timeline.csv`):** 57 dated moments across the six villages, each with a theme for the time jump of concept v0.2. A moment only points at a dated fact; date and source are copied from `facts.csv`. `tools/check_timelines.py` rejects ids the village does not own, undated facts, years outside the fact's date, unknown themes and changed sources.
+4. **Who speaks for a village (`docs/who-speaks-for-a-village.md`):** the reasoning behind the voices and one assumption to test in the user test.
+
 ## 16 Nov (evening): CBS comparison fixes, live city pulse and "Match me to a village"
 
 After running the first CBS and Woensel tests on the Mac (16 Nov 13:20 and 14:35), we saved `poc_v5_before_17nov.py` as version A and fixed seven issues before the 17 Nov client meeting and AI and Data Event:

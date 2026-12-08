@@ -9,11 +9,13 @@
     --bg: #f6f4ef; --panel: #ffffff; --ink: #1f2328; --muted: #5f6670; --line: #e3dfd6;
     --you: #2f3a48; --you-ink: #ffffff; --warn: #a3361f; --warn-bg: #fbe9e4;
     --gestel: #2c6e8f; --strijp: #b3262d; --woensel: #2f7d4e; --other: #6b5b95;
+    --centrum: #9a6b00; --stratum: #b4501c; --tongelre: #6b6a2a;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #16181c; --panel: #1f2228; --ink: #e8e6e1; --muted: #9aa1ab; --line: #30343c;
             --you: #3a4a5e; --you-ink: #fff; --warn: #ff9b85; --warn-bg: #3a2420;
-            --gestel: #6fb3d6; --strijp: #f07a7f; --woensel: #75c995; --other: #b9a7e6; }
+            --gestel: #6fb3d6; --strijp: #f07a7f; --woensel: #75c995; --other: #b9a7e6;
+            --centrum: #e3b341; --stratum: #f2955f; --tongelre: #c4c27a; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
@@ -171,7 +173,8 @@ const MATCH_PRESETS = [
   { label: "Match me: Young family", profile: "We are a young family looking for a neighbourhood with playgrounds, parks and a newer home." },
   { label: "Match me: New in Eindhoven", profile: "I just moved to Eindhoven for a tech job and want a lively district with culture, sports and shops." },
 ];
-const COLORS = { gestel: "var(--gestel)", strijp: "var(--strijp)", woensel: "var(--woensel)" };
+const COLORS = { gestel: "var(--gestel)", strijp: "var(--strijp)", woensel: "var(--woensel)",
+                 centrum: "var(--centrum)", stratum: "var(--stratum)", tongelre: "var(--tongelre)" };
 
 const $ = (id) => document.getElementById(id);
 
@@ -204,6 +207,28 @@ const FACES = {
     eyes: `<ellipse cx="48" cy="77" rx="5.5" ry="6.5"/><ellipse cx="72" cy="77" rx="5.5" ry="6.5"/>`,
     cheeks: `<circle cx="41" cy="90" r="5" fill="#f08a7a" opacity=".45"/><circle cx="79" cy="90" r="5" fill="#f08a7a" opacity=".45"/>`,
     mouth: `M46 93 Q60 108 74 93`,
+  },
+  centrum: {   // the Markt: the elder, a bit grand, a striped market awning on top
+    top: `<path d="M38 40 L44 22 H76 L82 40 Z" fill="var(--c)"/>
+          ${[0, 1, 2, 3].map((i) => `<path d="M${46 + i * 8} 22 h4 l2 18 h-8 z" fill="#fff" opacity=".8"/>`).join("")}`,
+    brows: `<path d="M41 65 L55 64 M65 64 L79 65" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+    eyes: `<ellipse cx="48" cy="77" rx="5" ry="5"/><ellipse cx="72" cy="77" rx="5" ry="5"/>`,
+    mouth: `M52 97 Q60 101 68 97`,
+  },
+  stratum: {   // the Sint-Joriskerk: steady guardian, Saint George's shield on top
+    top: `<path d="M48 10 H72 V26 Q72 38 60 42 Q48 38 48 26 Z" fill="#fff" stroke="var(--c)" stroke-width="3"/>
+          <path d="M60 12 V40 M49 24 H71" stroke="#c0392b" stroke-width="4"/>`,
+    brows: `<path d="M41 66 Q48 63 55 66 M65 66 Q72 63 79 66" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    eyes: `<ellipse cx="48" cy="77" rx="5" ry="5.5"/><ellipse cx="72" cy="77" rx="5" ry="5.5"/>`,
+    mouth: `M49 95 Q60 104 71 95`,
+  },
+  tongelre: {  // the Wasven farm: quiet and gentle, a leafy tree on top, sleepy lids
+    top: `<g class="hop"><rect x="57" y="26" width="6" height="14" fill="#7a5230"/>
+          <circle cx="60" cy="20" r="12" fill="var(--c)"/><circle cx="51" cy="26" r="7" fill="var(--c)"/><circle cx="69" cy="26" r="7" fill="var(--c)"/></g>`,
+    brows: "",
+    eyes: `<ellipse cx="48" cy="78" rx="5" ry="3"/><ellipse cx="72" cy="78" rx="5" ry="3"/>`,
+    lids: `<path d="M42 76 Q48 72 54 76 M66 76 Q72 72 78 76" stroke="${INK}" stroke-width="2.5" fill="none"/>`,
+    mouth: `M51 97 Q60 102 69 97`,
   },
 };
 const PLAIN_FACE = {
@@ -263,7 +288,8 @@ const resetFaces = () => document.querySelectorAll(".face").forEach((f) => setFa
 // ---------- optional voice ----------
 // The browser's own speech (free, offline, no key). Each village gets its own pitch and pace.
 // Off by default; the checkbox label says it is an AI voice (AI Act art. 50).
-const VOICES = { gestel: { rate: 0.88, pitch: 0.7 }, strijp: { rate: 1.08, pitch: 0.95 }, woensel: { rate: 1.05, pitch: 1.25 } };
+const VOICES = { gestel: { rate: 0.88, pitch: 0.7 }, strijp: { rate: 1.08, pitch: 0.95 }, woensel: { rate: 1.05, pitch: 1.25 },
+                 centrum: { rate: 1.0, pitch: 1.0 }, stratum: { rate: 0.95, pitch: 0.85 }, tongelre: { rate: 0.85, pitch: 1.05 } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function pickVoice(langTag) {

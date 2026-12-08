@@ -63,6 +63,10 @@ LIVE_PLACES = {
     "gestel": (51.43, 5.46),
     "strijp": (51.45, 5.45),
     "woensel": (51.47, 5.47),
+    # added 8 Dec (Mai): rough points for the three new villages
+    "centrum": (51.44, 5.48),
+    "stratum": (51.42, 5.48),
+    "tongelre": (51.44, 5.51),
 }
 
 # Villages with an official air measuring station of their own (Luchtmeetnet, RIVM):

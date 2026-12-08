@@ -1,0 +1,11 @@
+fact_id,village,year,date,place,theme,moment,source_url,checked_by,checked_on
+C01,centrum,1232,1232,Eindhoven old town,city,Eindhoven gets its city rights,https://www.eindhoven.nl/stad-en-wonen/stad/erfgoed/de-geschiedenis-van-eindhoven/eindhoven-stad-sinds-1232,,
+C05,centrum,1486,1486,Eindhoven old town,city,A great fire destroys much of the town's records,https://ioplus.nl/archive/nl/morgen-beter-100-jaar-groot-eindhoven/,,
+C04,centrum,1560,1560,Eindhoven old town,city,Jacob van Deventer maps the town,https://www.eindhoven.nl/stad-en-wonen/stad/erfgoed/de-geschiedenis-van-eindhoven/eindhoven-stad-sinds-1232,,
+C06,centrum,1861,1861-1867,Sint-Catharinakerk,faith,Building of the Sint-Catharinakerk starts,https://eindhovennews.com/?p=14058,,
+C07,centrum,1891,1891,"Philips Museum, Emmasingel 31",work,Philips starts making light bulbs on the Emmasingel,https://www.philips.nl/en/a-w/philips-museum/visit/over.html,,
+C09,centrum,1920,1920-01-01,Eindhoven,city,The five villages merge with the town,https://www.eindhoven.nl/stad-en-wonen/stad/erfgoed/de-geschiedenis-van-eindhoven/stad-van-philips-1900-1940,,
+C16,centrum,1936,1936-04-18,Van Abbemuseum,art,The Van Abbemuseum opens,https://vanabbemuseum.nl/en/museum/about-the-museum/founder-and-directors,,
+C10,centrum,1942,1942-12-06,Eindhoven,war,The RAF bombs the Philips factories; 138 people die,https://www.annefrank.org/en/timeline/151/bombing-the-philips-factories-in-eindhoven/,,
+C11,centrum,1944,1944-09-19,Eindhoven centre,war,German planes bomb the centre the day after the liberation,https://liberationroute.com/pois/542/the-bombing-of-september-19-1944,,
+C15,centrum,2014,2014,Stratumseind,city,Stratumseind becomes a Living Lab with sensors,https://www.securitymanagement.nl/stratumseind-eindhoven-living-lab/,,

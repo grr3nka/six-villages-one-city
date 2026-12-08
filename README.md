@@ -54,9 +54,12 @@ What these checks can't catch: an id put behind a sentence that the fact doesn't
 
 1. Copy `villages/_template` to `villages/<your-village>` (lowercase, no spaces, for example `woensel`).
 2. Write `persona.md`: character only, no facts. Notes written `<!-- like this -->` are for you; the model never sees them.
-3. Fill `facts.csv`: one fact per row with an id (W01, W02, ...) and a source link.
-4. Optional live data: add the village's coordinates to `LIVE_PLACES` in `poc.py`. Does the village have its own Luchtmeetnet station? Add it to `LIVE_AIR_STATIONS`. Weather, rain and fine dust then work by themselves.
-5. Test it: `python3 poc.py <your-village>`. No other code changes needed.
+3. Fill `facts.csv`: one fact per row with an id (W01, W02, ...) and a source link. Give every village the same kinds of facts: the 1920 merger, first mention, its own landmark, war and Philips history, what is there today (market, park, transport) and the CBS figures.
+4. CBS figures: run `python3 tools/cbs_village_figures.py`. It downloads CBS table 85618NED (2023) and computes population, age, origin, homes and income for all six villages the same way. Add the district codes of a new village to `VILLAGES` in that script.
+5. Fill `timeline.csv` for time jumps: one row per dated fact (`fact_id`, `year`, `theme`, a short `moment` label). Themes: city, housing, work, war, faith, sport, water, nature, art. Check it with `python3 tools/check_timelines.py <your-village>`: every moment must point at a dated fact of your village with the same date and source.
+6. A second team member checks every fact and moment and fills `checked_by` and `checked_on`.
+7. Optional live data: add the village's coordinates to `LIVE_PLACES` in `poc.py`. Does the village have its own Luchtmeetnet station? Add it to `LIVE_AIR_STATIONS`. Weather, rain and fine dust then work by themselves.
+8. Test it: `python3 poc.py <your-village>`. No other code changes needed.
 
 ## Files
 
@@ -65,7 +68,10 @@ What these checks can't catch: an id put behind a sentence that the fact doesn't
 | `poc.py` | The shared brain: prompts, rules, language, checks, log |
 | `demo_page.py`, `web/index.html` | The demo page (Python standard library only) |
 | `doctor.py` | Health check when the Mac gets slow |
-| `villages/` | One folder per village: `persona.md` + `facts.csv` |
+| `villages/` | One folder per village: `persona.md` + `facts.csv` + `timeline.csv` |
+| `tools/cbs_village_figures.py` | CBS figures (table 85618NED) for all six villages, computed the same way |
+| `tools/check_timelines.py` | Checks that every time-jump moment is a dated, sourced fact of its village |
+| `docs/who-speaks-for-a-village.md` | Why each village has the voice it has, and whose voices are missing |
 | `questions/` | Question lists for batch tests, with expected answers as comments |
 | `docs/CHANGELOG.md` | What broke in testing and how it was fixed |
 | `logs/` | Answer log and doctor reports (not in Git: visitors' questions stay local) |

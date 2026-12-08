@@ -1,0 +1,2 @@
+fact_id,village,year,date,place,theme,moment,source_url,checked_by,checked_on
+X03,village-name,1587,1587,place,water,"Short label of the moment, from the fact only",https://link-to-the-same-source-as-the-fact,your name,YYYY-MM-DD

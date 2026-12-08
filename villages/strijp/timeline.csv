@@ -1,0 +1,11 @@
+fact_id,village,year,date,place,theme,moment,source_url,checked_by,checked_on
+S03,strijp,1418,1418,Strijp,city,The name Strijp is recorded,https://data.eindhoven.nl/api/datasets/1.0/cultuurhistorie/attachments/historisch_cultuurlandschap_eindhoven_stedelijk_gebied_pdf/,,
+S05,strijp,1910,1910,Philipsdorp,housing,Philips starts building Philipsdorp for its workers,https://www.eindhoven.nl/stad-en-wonen/stad/erfgoed/de-geschiedenis-van-eindhoven/stad-van-philips-1900-1940,,
+S06,strijp,1916,1916,Strijp-S,work,Philips builds a glass factory on Strijp-S,https://www.eindhoven.nl/stad-en-wonen/stad/erfgoed/de-geschiedenis-van-eindhoven/stad-van-philips-1900-1940,,
+S01,strijp,1920,1920-01-01,Strijp,city,Strijp merges into Eindhoven,https://www.eindhoven.nl/stad-en-wonen/stad/erfgoed/de-geschiedenis-van-eindhoven/stad-van-philips-1900-1940,,
+S11,strijp,1926,1926-10-05,Strijp,sport,Coen Dillen is born in Strijp,https://en.wikipedia.org/wiki/Coen_Dillen,,
+S07,strijp,1942,1942-12-06,Strijp-S,war,The RAF bombs the Philips factories in Strijp,https://www.philips.nl/a-w/philips-museum/verhalen/de-tragische-sinterklaasdag-van-1942.html,,
+S13,strijp,1949,1949-1961,PSV,sport,Coen Dillen starts at PSV,https://en.wikipedia.org/wiki/Coen_Dillen,,
+S16,strijp,1954,1954-11-25,,sport,Professional football starts in the Netherlands,https://www.knvb.com/about-the-knvb/history,,
+S14,strijp,1956,1956-1957,PSV,sport,Coen Dillen's record season: 43 league goals,https://eredivisie.nl/nieuws/100-jaar-coen-dillen-het-record-dat-nog-altijd-standhoudt/,,
+S17,strijp,1990,1990-07-24,PSV,sport,Coen Dillen dies; later a statue at the stadium,https://en.wikipedia.org/wiki/Coen_Dillen,,
